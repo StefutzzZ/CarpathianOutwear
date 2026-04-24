@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carpathian Outwear - Contact</title>
+    <link rel="icon" type="image/x-icon" href="CarpathianOutwear.ico">
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+    <div class="background-image"></div>
+    <div class="top">
+        <div class="Navbar">
+
+            <div class="logo">
+                <a href="index_en.html"><img src="https://iili.io/frlZLCX.png" alt="Carpathian Outwear Text" border="0" height="50px"></a>
+            </div>
+            <a href="index_en.html">
+                <div class="Home">
+                    HOME
+                </div>
+            </a>
+            <a href="products.html">
+                <div class="SHOP">
+                    PRODUCTS
+                </div>
+            </a>
+            <a href="about.html">
+                <div class="AboutUs">
+                    ABOuT uS
+                </div>
+            </a>
+            <a href="contact.html" style="background-color: rgba(0, 0, 0, 0.4);border-radius: 10pt; padding-top: 6.5pt;padding-bottom: 5pt;">
+                <div class="Contact">
+                    CONTACT
+                </div>
+            </a>
+            <div class="lng">
+                <a href="contact.html">
+                    <div class="en" style="background-color: rgba(0,0,0,0.5); border-radius: 10pt; padding-top: 6.5pt;padding-bottom: 5pt;">
+                        EN
+                    </div>
+                </a>
+                <a href="contact_romana.html">
+                    <div class="ro">
+                        RO
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="content">
+        <h1 style="color: rgba(0,0,0,0.5)">Contact us</h1>
+        <p>If you have any questions, feedback, or inquiries, please feel free to reach out to us. We value your input and are here to assist you.</p>
+    </div>
+    <section class="contact-cassette-section" aria-label="Contact cassette">
+        <form class="contact-card" id="contactForm" novalidate>
+            <h2>Contact Us</h2>
+            <p class="muted">Questions, collabs, or custom orders — drop us a line and we'll respond within 24 hours.</p>
+
+            <div class="row">
+                <label>
+                        <span class="sr-only">Full name</span>
+                        <input type="text" name="name" id="name" placeholder="Full name" required>
+                    </label>
+                <label>
+                        <span class="sr-only">Email</span>
+                        <input type="email" name="email" id="email" placeholder="Email address" required>
+                    </label>
+            </div>
+
+            <label class="full">
+                    <span class="sr-only">Message</span>
+                    <textarea name="message" id="message" placeholder="Your message" rows="5" required></textarea>
+                </label>
+
+            <div class="actions">
+                <button type="submit" class="btn-send" id="sendBtn" aria-live="polite">
+                        <svg class="send-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"></path>
+                        </svg>
+                        <span class="btn-text">Send message</span>
+                    </button>
+
+                <div class="contact-small"></div>
+                <div class="line">or email <a href="mailto:boncutiustefan@gmail.com">boncutiustefan@gmail.com</a></div>
+            </div>
+            </div>
+
+            <div class="notice" id="notice" role="status" aria-live="polite"></div>
+        </form>
+        <script>
+            (function() {
+
+                const form = document.getElementById('contactForm');
+                const sendBtn = document.getElementById('sendBtn');
+                const notice = document.getElementById('notice');
+                const cassette = document.querySelector('.cassette');
+
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+
+                    const name = (form.name.value || '').trim();
+                    const email = (form.email.value || '').trim();
+                    const message = (form.message.value || '').trim();
+
+                    sendBtn.disabled = true;
+                    sendBtn.classList.remove('btn-sent');
+                    sendBtn.classList.add('flying');
+                    notice.textContent = 'Sending...';
+                    if (cassette) cassette.classList.add('playing');
+
+                    const templateParams = {
+                        from_name: name,
+                        from_email: email,
+                        message: message
+                    };
+
+                    emailjs.send('service_zgyti1n', 'template_p95ks9i', templateParams)
+                        .then(function() {
+                            sendBtn.classList.remove('flying');
+                            sendBtn.classList.add('btn-sent');
+                            notice.textContent = 'Message sent — thanks!';
+                            form.reset();
+
+                            setTimeout(function() {
+                                sendBtn.classList.remove('btn-sent');
+                                sendBtn.disabled = false;
+                                if (cassette) cassette.classList.remove('playing');
+                            }, 1800);
+                        }, function(err) {
+                            console.error('EmailJS error:', err);
+                            sendBtn.classList.remove('flying');
+                            notice.textContent = 'Send failed: ' + (err.text || 'Unknown error. Check console.');
+                            sendBtn.disabled = false;
+                            if (cassette) cassette.classList.remove('playing'); // Stop cassette
+                        });
+                });
+            })();
+        </script>
+
+        <style>
+            @font-face {
+                font-family: 'Baron Neue';
+                src: local('Baron Neue Black'), local('BaronNeue-Black'), local('Baron Neue');
+                font-weight: 900;
+                font-style: normal;
+                font-display: swap;
+            }
+            /* Container layout */
+            
+            .contact-cassette-section {
+                padding: 32px;
+                display: flex;
+                justify-content: center;
+                font-family: 'Baron Neue', "Helvetica Neue", Arial, sans-serif;
+            }
+            
+            .contact-cassette {
+                max-width: 1000px;
+                width: 100%;
+                display: flex;
+                gap: 28px;
+                align-items: center;
+            }
+            /* Cassette visual */
+            
+            .cassette {
+                width: 360px;
+                max-width: 40%;
+                position: relative;
+                cursor: default;
+                transform: translateZ(0);
+            }
+            
+            .cassette-body {
+                background: linear-gradient(180deg, #111 0%, #0b0b0b 100%);
+                border-radius: 14px;
+                box-shadow: 0 12px 30px rgba(3, 6, 12, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+                padding: 22px;
+                color: #eee;
+                position: relative;
+                overflow: hidden;
+                border: 1px solid rgba(255, 255, 255, 0.04);
+            }
+            
+            .label {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+            
+            .brand {
+                font-weight: 700;
+                letter-spacing: 1px;
+                font-size: 16px;
+                color: #ffd;
+            }
+            
+            .tag {
+                background: rgba(255, 255, 255, 0.05);
+                padding: 6px 8px;
+                border-radius: 8px;
+                font-size: 12px;
+                color: #ddd;
+            }
+            
+            .reels {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+            }
+            
+            .reel {
+                width: 72px;
+                height: 72px;
+                background: linear-gradient(180deg, #666, #333);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+                box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.6);
+            }
+            
+            .reel .spoke {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                background: conic-gradient(#bbb 0 40deg, #888 40deg 120deg, #bbb 120deg 160deg, #666 160deg 360deg);
+            }
+            
+            .tape-window {
+                height: 24px;
+                flex: 1;
+                background: linear-gradient(90deg, #0b0b0b, #1a1a1a);
+                border-radius: 6px;
+                box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+                margin: 0 8px;
+            }
+            
+            .screws {
+                position: absolute;
+                bottom: 18px;
+                left: 18px;
+                display: flex;
+                gap: 8px;
+            }
+            
+            .screws span {
+                width: 8px;
+                height: 8px;
+                background: radial-gradient(circle at 30% 30%, #999, #444);
+                border-radius: 2px;
+                display: inline-block;
+            }
+            
+            .cassette-shadow {
+                position: absolute;
+                inset: auto 0 -18px 0;
+                height: 20px;
+                filter: blur(12px);
+                opacity: 0.35;
+                background: linear-gradient(90deg, transparent, rgba(0, 0, 0, 0.55), transparent);
+                transform: translateY(8px);
+            }
+            /* Reel animation when playing */
+            
+            .cassette.playing .reel {
+                animation: spin 1s linear infinite;
+            }
+            
+            @keyframes spin {
+                from {
+                    transform: rotate(0deg);
+                }
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            /* Contact card (glassmorphic) */
+            
+            .contact-card {
+                flex: 1;
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+                backdrop-filter: blur(12px);
+                border-radius: 20px;
+                padding: 32px;
+                box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                color: #f6f7f9;
+                min-width: 280px;
+                transition: all 0.3s ease;
+            }
+
+            .contact-card:hover {
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                border: 1px solid rgba(255, 255, 255, 0.15);
+            }
+            
+            .contact-card h2 {
+                margin: 0 0 12px;
+                font-size: 28px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+            
+            .contact-card .muted {
+                margin: 0 0 24px;
+                color: #bfc7d0;
+                font-size: 14px;
+                line-height: 1.5;
+            }
+            
+            .contact-card label {
+                display: block;
+                margin-bottom: 14px;
+            }
+            
+            .contact-card .row {
+                display: flex;
+                gap: 14px;
+            }
+            
+            .contact-card input,
+            .contact-card textarea {
+                width: 85%;
+                padding: 10px 12px;
+                background: rgba(0, 0, 0, 0.3);
+                border: 1.5px solid rgba(255, 255, 255, 0.1);
+                color: #fff;
+                border-radius: 12px;
+                font-size: 14px;
+                outline: none;
+                transition: all 0.3s ease;
+                font-family: 'Baron Neue', Arial, sans-serif;
+            }
+
+            .contact-card input::placeholder,
+            .contact-card textarea::placeholder {
+                color: rgba(255, 255, 255, 0.5);
+            }
+            
+            .contact-card input:focus,
+            .contact-card textarea:focus {
+                background: rgba(0, 0, 0, 0.5);
+                border-color: rgba(232, 230, 231, 0.6);
+                box-shadow: 0 8px 24px rgba(232, 230, 231, 0.15);
+                transform: translateY(-2px);
+            }
+            
+            .contact-card textarea {
+                resize: vertical;
+                min-height: 100px;
+            }
+            
+            .actions {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 16px;
+                margin-top: 20px;
+            }
+            /* Button + airplane fly animation */
+            
+            .btn-send {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 12px 24px;
+                border-radius: 12px;
+                background: linear-gradient(135deg, #e8e6e7, #f5f3f4);
+                color: #000;
+                border: none;
+                cursor: pointer;
+                font-weight: 600;
+                font-size: 15px;
+                box-shadow: 0 10px 26px rgba(232, 230, 231, 0.3);
+                transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                position: relative;
+                overflow: visible;
+                letter-spacing: 0.3px;
+            }
+
+            .btn-send:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 14px 36px rgba(232, 230, 231, 0.4);
+                background: linear-gradient(135deg, #f5f3f4, #ffffff);
+            }
+            
+            .btn-send:active {
+                transform: translateY(-1px) scale(.99);
+            }
+            
+            .btn-send:disabled {
+                opacity: 0.6;
+                cursor: default;
+                transform: none;
+            }
+            
+            .send-icon {
+                transform: translateX(-2px);
+                transition: transform .18s, opacity .18s;
+                position: relative;
+                z-index: 2;
+                will-change: transform, opacity;
+            }
+            
+            .btn-sent .send-icon {
+                transform: translateX(6px) rotate(10deg);
+            }
+            /* fly-away animation */
+            
+            @keyframes flyAway {
+                0% {
+                    transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateX(1000px) translateY(0px) rotate(0) scale(1);
+                    opacity: 0;
+                }
+            }
+            
+            .btn-send.flying .send-icon {
+                animation: flyAway 900ms cubic-bezier(.2, .8, .2, 1) forwards;
+            }
+            
+            .btn-send .btn-text {
+                transition: opacity .22s ease, transform .22s ease;
+            }
+            
+            .btn-send.flying .btn-text {
+                opacity: 0;
+                transform: translateX(-6px);
+            }
+            
+            .contact-small {
+                font-size: 13px;
+                color: #bfc7d0;
+            }
+            
+            .contact-small a {
+                color: #fff;
+                text-decoration: underline;
+                opacity: 0.9;
+            }
+            
+            .notice {
+                margin-top: 8px;
+                font-size: 13px;
+                color: #bfc7d0;
+                min-height: 20px;
+            }
+            /* Accessibility helpers */
+            
+            .sr-only {
+                position: absolute !important;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border: 0;
+            }
+            /* Responsive */
+            
+            @media (max-width:880px) {
+                .contact-cassette {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+                .cassette {
+                    width: 100%;
+                    max-width: none;
+                    order: 2;
+                }
+                .contact-card {
+                    order: 1;
+                }
+                .reel {
+                    width: 56px;
+                    height: 56px;
+                }
+                .reel .spoke {
+                    width: 30px;
+                    height: 30px;
+                }
+            }
+        </style>
+    </section>
+
+</body>
+<footer>
+    <div class="footer">
+        <p>&copy; 2026 Carpathian Outwear. All rights reserved.</p>
+    </div>
+
+</footer>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js">
+</script>
+<script type="text/javascript">
+    (function() {
+        emailjs.init({
+            publicKey: "N_J0N2HBcViaZTT6k",
+        });
+    })();
+</script>
+
+</html>

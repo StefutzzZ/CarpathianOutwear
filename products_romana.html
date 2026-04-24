@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carpathian Outwear - Produse</title>
+    <link rel="icon" type="image/x-icon" href="CarpathianOutwear.ico">
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+    <div class="background-image"></div>
+    <div class="top">
+        <div class="Navbar">
+            <div class="logo">
+                <a href="index.html"><img src="https://iili.io/frlZLCX.png" alt="Carpathian Outwear Text" border="0" height="50px"></a>
+            </div>
+            <a href="index.html">
+                <div class="Home">ACASA</div>
+            </a>
+            <a href="products_romana.html" style="background-color: rgba(0, 0, 0, 0.4);border-radius: 10pt; padding-top: 6.5pt;padding-bottom: 5pt;">
+                <div class="SHOP">PRODUSE</div>
+            </a>
+            <a href="about_romana.html">
+                <div class="AboutUs">DESPRE NOI</div>
+            </a>
+            <a href="contact_romana.html">
+                <div class="Contact">CONTACT</div>
+            </a>
+            <div class="lng">
+                <a href="products.html">
+                    <div class="en">
+                        EN
+                    </div>
+                </a>
+                <a href="products_romana.html">
+                    <div class="ro" style="background-color: rgba(0,0,0,0.5); border-radius: 10pt; padding-top: 6.5pt;padding-bottom: 5pt;">
+                        RO
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="products-container">
+        <div class="products-header">
+            <h1>Produsele Noastre</h1>
+            <p style="font-weight: bold;">Descoperiti colectia noastra de echipamente outdoor premium, concepute pentru cele mai dure conditii si realizate cu grija in Muntii Carpati.</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Mountain Jacket -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://s.alicdn.com/@sc04/kf/H4bbfccc528ab4c5e9fbe2007033a5295X.png?avif=close&webp=close" alt="Jacheta Montana">
+                    <div class="product-badge">Nou</div>
+                </div>
+                <div class="product-content">
+                    <h3>Jacheta Montana</h3>
+                    <p class="product-price">129€</p>
+                    <p class="product-description">Jacheta premium impermeabila conceputa pentru expeditii montane. Dispune de membrana Gore-Tex, umeri intariti si multiple buzunare pentru tot echipamentul tau.</p>
+                    <div class="product-details">
+                        <span>Marimi: S/M/L</span>
+                        <span>Culori: Negru, Navy, Oliv</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="contact_romana.html" class="btn-primary">Cere Oferta</a>
+                        <button class="btn-secondary" onclick="showProductDetails('Jacheta Montana', '129€', 'Jacheta premium impermeabila conceputa pentru expeditii montane. Dispune de membrana Gore-Tex, umeri intariti si multiple buzunare pentru tot echipamentul tau.')">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alpine Coat -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://s.alicdn.com/@sc04/kf/H5138b5e506534e60a17224aefebe4e9dG.jpg?avif=close&webp=close" alt="Geaca Alpine">
+                </div>
+                <div class="product-content">
+                    <h3>Geaca Alpine</h3>
+                    <p class="product-price">199€</p>
+                    <p class="product-description">Geaca robusta pentru vreme extrem de rece. Izolata cu umplutura premium din puf si cu gluga detasabila si mansete antifurtuna.</p>
+                    <div class="product-details">
+                        <span>Marimi: M/L/XL</span>
+                        <span>Culori: Negru, Rosu, Albastru</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="contact_romana.html" class="btn-primary">Cere Oferta</a>
+                        <button class="btn-secondary" onclick="showProductDetails('Geaca Alpine', '199€', 'Geaca robusta pentru vreme extrem de rece. Izolata cu umplutura premium din puf si cu gluga detasabila si mansete antifurtuna.')">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rain Poncho -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://s.alicdn.com/@sc04/kf/Hf193cc576afc4e2bbaeed5cb4eb8827c0.jpg?avif=close&webp=close" alt="Poncho de Ploaie">
+                </div>
+                <div class="product-content">
+                    <h3>Poncho de Ploaie</h3>
+                    <p class="product-price">59€</p>
+                    <p class="product-description">Poncho usor, compactabil care te protejeaza de averse montane neasteptate. Realizat din materiale reciclate cu membrana respirabila.</p>
+                    <div class="product-details">
+                        <span>Marime unica</span>
+                        <span>Culori: Transparent, Albastru, Verde</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="contact_romana.html" class="btn-primary">Cere Oferta</a>
+                        <button class="btn-secondary" onclick="showProductDetails('Poncho de Ploaie', '59€', 'Poncho usor, compactabil care te protejeaza de averse montane neasteptate. Realizat din materiale reciclate cu membrana respirabila.')">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wool Beanie -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://s.alicdn.com/@sc04/kf/H1ba9e666fc2144118eb904b4f32d6786W.jpg" alt="Caciula de Lana">
+                </div>
+                <div class="product-content">
+                    <h3>Caciula de Lana</h3>
+                    <p class="product-price">25€</p>
+                    <p class="product-description">Caciula traditionala din lana tricotata de mestesugari locali. Ofera caldura excelenta si poarta logo-ul Carpathian Outwear brodat pe fata.</p>
+                    <div class="product-details">
+                        <span>Marime unica</span>
+                        <span>Culori: Negru, Gri, Navy, Burgund</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="contact_romana.html" class="btn-primary">Cere Oferta</a>
+                        <button class="btn-secondary" onclick="showProductDetails('Caciula de Lana', '25€', 'Caciula traditionala din lana tricotata de mestesugari locali. Ofera caldura excelenta si poarta logo-ul Carpathian Outwear brodat pe fata.')">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summit Softshell -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://s.alicdn.com/@sc04/kf/H47957871db3744eaac772de49160996aj.jpg?avif=close&webp=close" alt="Softshell Summit">
+                </div>
+                <div class="product-content">
+                    <h3>Softshell Summit</h3>
+                    <p class="product-price">149€</p>
+                    <p class="product-description">Jacheta versatila softshell ideala pentru stratificare. Rezistenta la vant si apa cu respiratie excelenta pentru activitati montane active.</p>
+                    <div class="product-details">
+                        <span>Marimi: S-XL</span>
+                        <span>Culori: Negru, Gri, Albastru</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="contact_romana.html" class="btn-primary">Cere Oferta</a>
+                        <button class="btn-secondary" onclick="showProductDetails('Softshell Summit', '149€', 'Jacheta versatila softshell ideala pentru stratificare. Rezistenta la vant si apa cu respiratie excelenta pentru activitati montane active.')">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Arctic Parka -->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://s.alicdn.com/@sc04/kf/H1b464c81ebe941d4b0383ece885439a2w.jpg?avif=close&webp=close" alt="Parka Arctica">
+                    <div class="product-badge sale">Reducere</div>
+                </div>
+                <div class="product-content">
+                    <h3>Parka Arctica</h3>
+                    <p class="product-price">249€ <span class="original-price">299€</span></p>
+                    <p class="product-description">Protectie suprema impotriva frigului cu izolatie sintetica care mentine caldura chiar si in cele mai dure conditii arctice.</p>
+                    <div class="product-details">
+                        <span>Marimi limitate</span>
+                        <span>Culori: Negru, Alb</span>
+                    </div>
+                    <div class="product-actions">
+                        <a href="contact_romana.html" class="btn-primary">Cere Oferta</a>
+                        <button class="btn-secondary" onclick="showProductDetails('Parka Arctica', '249€', 'Protectie suprema impotriva frigului cu izolatie sintetica care mentine caldura chiar si in cele mai dure conditii arctice.')">Vezi Detalii</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Details Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <h2 id="modal-title">Detalii Produs</h2>
+                <div id="modal-body">
+                    <p id="modal-description"></p>
+                    <p id="modal-price" class="modal-price"></p>
+                </div>
+                <div class="modal-actions">
+                    <a href="contact_romana.html" class="btn-primary">Contacteaza-ne pentru Preturi</a>
+                    <button class="btn-secondary" onclick="closeModal()">Inchide</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .products-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: 'Baron Neue', Arial, sans-serif;
+        }
+        
+        .products-header {
+            text-align: center;
+            margin-bottom: 60px;
+            color: #1a1a1a;
+            animation: fadeIn 0.6s ease-in;
+        }
+        
+        .products-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: #000;
+        }
+        
+        .products-header p {
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.7;
+            color: #333;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.4);
+            border-color: rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.05);
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            padding: 15px;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.08);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ff6b6b, #ff5252);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .product-card:hover .product-badge {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(255, 107, 107, 0.4);
+        }
+        
+        .product-badge.sale {
+            background: linear-gradient(135deg, #ffd166, #ffb700);
+            color: #222;
+            box-shadow: 0 4px 12px rgba(255, 209, 102, 0.3);
+        }
+        
+        .product-content {
+            padding: 28px;
+        }
+        
+        .product-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+            font-weight: 900;
+            letter-spacing: -0.3px;
+        }
+        
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #1a8a34;
+            margin-bottom: 16px;
+            letter-spacing: 0.3px;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 1rem;
+            margin-left: 10px;
+        }
+        
+        .product-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .product-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 20px;
+        }
+        
+        .product-details span {
+            background: rgba(0, 0, 0, 0.05);
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-primary,
+        .btn-secondary {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #111827, #374151);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #374151, #111827);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #111827;
+            color: #111827;
+        }
+        
+        .btn-secondary:hover {
+            background: #111827;
+            color: white;
+        }
+        /* Modal Styles */
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .close-modal:hover {
+            color: #000;
+        }
+        
+        .modal-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1a8a34;
+            margin: 15px 0;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-actions {
+                flex-direction: column;
+            }
+            .products-header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+
+    <script>
+        function showProductDetails(title, price, description) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-price').textContent = price;
+            document.getElementById('modal-description').textContent = description;
+            document.getElementById('product-modal').style.display = 'block';
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('product-modal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+<footer>
+    <div class="footer">
+        <p>&copy; 2026 Carpathian Outwear. Toate drepturile rezervate.</p>
+    </div>
+</footer>
+
+</html>
